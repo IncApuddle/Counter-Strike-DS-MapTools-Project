@@ -1,6 +1,6 @@
-# Counter Strike DS Unity Tool Project
+# Counter Strike DS Tools Project
 
-This Unity project is used to simplify some aspects of the Counter Strike DS game project.
+This projects is used to simplify some aspects of the Counter Strike DS game project.
 
 #### The project exports guns sprites, and all of this as code :
 - Collisions
@@ -74,4 +74,4 @@ Note : X is a number, triggers needs to be from 0 to X, do not make missing numb
 <img src="https://user-images.githubusercontent.com/39272935/176427368-4fda5ce1-f56a-4a73-8066-8b424a88ba4a.png" width="700">
 
 ### TODO :
-- [ ] Port tool to Godot.
+- [x] Port tool to Godot.
