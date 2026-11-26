@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ddrfs20coe3jj"]
+
+[ext_resource type="PackedScene" uid="uid://jlnc36365n2s" path="res://maps/Mirage/Alt/MirPart1.fbx" id="1_k67aq"]
+[ext_resource type="Material" uid="uid://fvg15uk1yaqo" path="res://cs_tools/materials/standard_map_material.tres" id="2_pvaq4"]
+
+[node name="MirPart1" unique_id=1069229725 instance=ExtResource("1_k67aq")]
+
+[node name="Part1mirageFullObj_003" parent="." index="0" unique_id=651552748]
+material_override = ExtResource("2_pvaq4")

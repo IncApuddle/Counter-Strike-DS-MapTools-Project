@@ -1,0 +1,943 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://cs_tools/cs_map.gd" id="1_cs_mapgd"]
+[ext_resource type="Script" path="res://cs_tools/cs_collision.gd" id="2_cs_collision"]
+[ext_resource type="Script" path="res://cs_tools/cs_stairs.gd" id="3_cs_stairsgd"]
+[ext_resource type="Script" path="res://cs_tools/cs_trigger.gd" id="4_cs_triggergd"]
+[ext_resource type="Script" path="res://cs_tools/cs_shadow_trigger.gd" id="5_cs_shadow_tr"]
+[ext_resource type="Script" path="res://cs_tools/cs_bomb_zone.gd" id="6_cs_bomb_zone"]
+[ext_resource type="Script" path="res://cs_tools/cs_point.gd" id="7_cs_pointgd"]
+[ext_resource type="PackedScene" path="res://maps/Aim_map/Aim_Map_Shad.fbx" id="8_Aim_Map_Shad"]
+[ext_resource type="PackedScene" path="res://maps/Aim_map/Aim_Map_Light.fbx" id="9_Aim_Map_Ligh"]
+
+[node name="Aim_Map" type="Node3D"]
+script = ExtResource("1_cs_mapgd")
+bomb_zone_a = NodePath("BombZones/ZoneA")
+
+[node name="Models" type="Node3D" parent="."]
+
+[node name="Aim_Map_Shad" parent="Models" instance=ExtResource("8_Aim_Map_Shad")]
+transform = Transform3D(11.337, 0, 0, 0, 11.337, -5e-07, 0, 5e-07, 11.337, 0, 0, 0)
+
+[node name="Aim_Map_Light" parent="Models" instance=ExtResource("9_Aim_Map_Ligh")]
+transform = Transform3D(11.337, 0, 0, 0, 11.337, -5e-07, 0, 5e-07, 11.337, 0, 0, 0)
+
+[node name="Collisions" type="Node3D" parent="."]
+
+[node name="Coll39" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.24, 4.429, 2.05)
+size = Vector3(2.87, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll51" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.45, 5.85, 9.15)
+size = Vector3(1.4, 5.62, 4.1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll79" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.68, 2.42, -21.56)
+size = Vector3(3.03, 3.64, 2.66)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll31" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.79, 1.826, 12.198)
+size = Vector3(1.81, 3.56, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll75" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.584, 1.544, -9.076)
+size = Vector3(1.79, 1.82, 1.81)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll71" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.036, 1.013, -12.009)
+size = Vector3(2.24, 1.1, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll24" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0.958, -12.903)
+size = Vector3(1.8, 1.9, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll46" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.29, 4.429, -2.44)
+size = Vector3(2.87, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll9" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.89, 1.35, -26.188)
+size = Vector3(2.6, 5.5, 6.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll15" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.66, 0.46, 20.471)
+size = Vector3(0.4, 1, 6.51)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll0" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0.3719978)
+size = Vector3(35.8, 1, 60)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll80" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.72, 2.42, 21.96)
+size = Vector3(3.03, 3.64, 2.66)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll43" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.08, 4.429, -0.17)
+size = Vector3(1.52, 8.82, 3.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll53" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.38, 5.85, 9.09)
+size = Vector3(1.4, 5.62, 4.1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll36" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.264, 0.958, 14.343)
+size = Vector3(1.8, 1.9, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll12" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.61, 2.56, -23.065)
+size = Vector3(0.4, 1, 6.51)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll73" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.111, 1.353, -17.671)
+size = Vector3(1.39, 1.31, 1.14)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll81" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.027, 1.175, 9.08)
+size = Vector3(0.99, 1.01, 1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll17" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.66, 2.55, 23.46)
+size = Vector3(0.4, 1, 6.51)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll16" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.66, 1.51, 21.93)
+size = Vector3(0.4, 1, 6.51)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll25" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.21, 0.87, -13.924)
+size = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll22" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.897, 4.985, -24.245)
+size = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll68" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.606, 1.013, -14.453)
+size = Vector3(0.5, 1.1, 5.29)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll55" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.56, 0.128, 20.25)
+size = Vector3(11.31, 1.1, 5.96)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll65" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.89, 0.128, -14.51)
+size = Vector3(8.6, 1.1, 5.13)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll57" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.58, 0.128, 10.41)
+size = Vector3(6.48, 1.1, 4.29)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll42" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.220001, 4.429, -3.13)
+size = Vector3(1.52, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll38" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.469, 0.657, 13.647)
+size = Vector3(1.33, 1.32, 1.13)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll78" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.97, 1.175, -8.692)
+size = Vector3(0.99, 1.01, 1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll29" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.43, 0.629, -13.31)
+size = Vector3(1.38, 1.37, 1.15)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll69" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.502, 1.013, -10.006)
+size = Vector3(0.5, 1.1, 4.42)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll84" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.626, 1.544, 9.467)
+size = Vector3(1.79, 1.82, 1.81)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll82" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.153, 1.353, 18.049)
+size = Vector3(1.39, 1.31, 1.14)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll21" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.952, 4.985, -24.247)
+size = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll26" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.066, 1.24, -12.954)
+size = Vector3(2.54, 2.44, 2.14)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll19" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.937, 4.985, 24.576)
+size = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll18" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.66, 3.597, 22.62)
+size = Vector3(0.4, 1, 1.77)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll6" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.35, 26.371998)
+size = Vector3(30.5, 5.5, 6)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll67" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.149, 1.013, -22.004)
+size = Vector3(0.5, 1.1, 2.17)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll3" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.77, -29.248001)
+size = Vector3(33, 10, 1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll28" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.989, 1.826, -13.02)
+size = Vector3(1.81, 3.56, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll34" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.159, 0.816, 14.257)
+size = Vector3(1.8, 1.9, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll11" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.61, 1.53, -21.564)
+size = Vector3(0.4, 1, 6.51)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll63" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.81, 1.013, 8.322)
+size = Vector3(6.04, 1.1, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll37" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.96, 0.479, 14.982)
+size = Vector3(0.86, 1, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll61" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.096, 1.013, 17.25)
+size = Vector3(2.31, 1.1, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll83" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.728, 1.544, 13.485)
+size = Vector3(1.79, 1.82, 1.81)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll45" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.29, 4.429, 2.031)
+size = Vector3(2.87, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll27" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.735, 1.826, -11.866)
+size = Vector3(1.81, 3.56, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll2" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.55, 4.77, 0.3719978)
+size = Vector3(1, 10, 60)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll41" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.24, 4.429, -2.42)
+size = Vector3(2.87, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll86" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.415, 1.438, 22.515)
+size = Vector3(1.58, 1.6, 1.59)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll10" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.61, 0.503, -20.141)
+size = Vector3(0.4, 1, 6.51)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll23" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.224, 0.958, -14.01)
+size = Vector3(1.8, 1.9, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll59" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.56, 1.013, 14.786)
+size = Vector3(0.5, 1.1, 5.29)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll58" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.109, 1.013, 22.286)
+size = Vector3(0.5, 1.1, 2.03)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll49" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.060001, 4.429, -0.13)
+size = Vector3(1.52, 8.82, 3.7)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll66" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.56, 0.128, -10.15)
+size = Vector3(6.15, 1.1, 4.3)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll5" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 2.24, 23.491999)
+size = Vector3(30.5, 5.5, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll1" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.44, 4.77, 0.3719978)
+size = Vector3(1, 10, 60)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll70" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.475, 1.013, -7.994)
+size = Vector3(5.41, 1.1, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll74" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.674, 1.544, -13.088)
+size = Vector3(1.79, 1.82, 1.81)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll20" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.906, 4.985, 24.576)
+size = Vector3(1.8, 1.8, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll76" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.08, 1.811, -19.223)
+size = Vector3(1.99, 2.18, 2.01)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll44" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 6.28, -0.15)
+size = Vector3(2.87, 5.62, 3.61)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll56" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.68, 0.128, 15)
+size = Vector3(10.33, 1.1, 5.6)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll4" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.77, 29.592)
+size = Vector3(33, 10, 1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll8" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44, 1.35, -26.188)
+size = Vector3(30.5, 5.5, 6)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll48" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.28, 4.429, -3.1490002)
+size = Vector3(1.52, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll47" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.28, 4.429, 2.741)
+size = Vector3(1.52, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll52" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.45, 5.85, -9.420001)
+size = Vector3(1.4, 5.62, 4.1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll30" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.898, 0.5, -14.659)
+size = Vector3(0.86, 1, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll13" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.61, 3.616, -22.264)
+size = Vector3(0.4, 1, 1.74)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll54" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.379997, 5.85, -9.4800005)
+size = Vector3(1.4, 5.62, 4.1)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll32" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.04, 1.826, 13.337)
+size = Vector3(1.81, 3.56, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll64" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.63, 0.128, -19.86)
+size = Vector3(11.31, 1.1, 5.96)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll60" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.47, 1.013, 10.334)
+size = Vector3(0.5, 1.1, 4.46)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll62" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.027, 1.013, 12.339)
+size = Vector3(2.29, 1.1, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll50" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.29, 6.28, -0.21)
+size = Vector3(2.87, 5.62, 3.61)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll33" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.008, 1.24, 13.278)
+size = Vector3(2.54, 2.44, 2.14)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll40" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.220001, 4.429, 2.76)
+size = Vector3(1.52, 8.82, 0.9)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll35" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.58, 0.958, 13.229)
+size = Vector3(1.8, 1.9, 1.8)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll77" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.373, 1.436, -22.116)
+size = Vector3(1.59, 1.6, 1.57)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll14" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.99, 1.35, 26.371998)
+size = Vector3(2.76, 5.5, 6.2)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll72" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.073, 1.013, -16.913)
+size = Vector3(2.4, 1.1, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll85" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.167, 1.81, 19.62)
+size = Vector3(2.09, 2.2, 2.03)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Coll7" type="CSGBox3D" parent="Collisions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44, 2.24, -23.128002)
+size = Vector3(30.5, 5.5, 0.5)
+script = ExtResource("2_cs_collision")
+zone_collision = 0
+
+[node name="Stairs" type="Node3D" parent="."]
+
+[node name="Stairs2" type="Node3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_cs_stairsgd")
+start_y_offset = 0.073
+end_y_offset = 0.089
+connected_to = NodePath("../../Collisions/Coll55")
+
+[node name="xA" type="Marker3D" parent="Stairs/Stairs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0, 17.273)
+
+[node name="xB" type="Marker3D" parent="Stairs/Stairs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.949999, 0, 23.229998)
+
+[node name="zA" type="Marker3D" parent="Stairs/Stairs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.681, 17.273)
+
+[node name="zB" type="Marker3D" parent="Stairs/Stairs2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0.681, 23.23)
+
+[node name="Stairs3" type="Node3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_cs_stairsgd")
+start_y_offset = 0.073
+end_y_offset = 0.089
+connected_to = NodePath("../../Collisions/Coll64")
+
+[node name="xA" type="Marker3D" parent="Stairs/Stairs3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.78, 0.012, -22.845)
+
+[node name="xB" type="Marker3D" parent="Stairs/Stairs3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.78, 0.012, -16.883)
+
+[node name="zA" type="Marker3D" parent="Stairs/Stairs3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.97, 0.68, -22.845)
+
+[node name="zB" type="Marker3D" parent="Stairs/Stairs3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.97, 0.6800001, -16.883)
+
+[node name="Stairs5" type="Node3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_cs_stairsgd")
+start_y_offset = 0.073
+end_y_offset = 0.089
+
+[node name="xA" type="Marker3D" parent="Stairs/Stairs5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.981, 0.013, -1.9400005)
+
+[node name="xB" type="Marker3D" parent="Stairs/Stairs5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.981, 0.013, 1.6)
+
+[node name="zA" type="Marker3D" parent="Stairs/Stairs5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.23, 0.432, -1.94)
+
+[node name="zB" type="Marker3D" parent="Stairs/Stairs5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.229999, 0.4320001, 1.6)
+
+[node name="Stairs0" type="Node3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_cs_stairsgd")
+start_y_offset = 0.073
+end_y_offset = 0.089
+connected_to = NodePath("../../Collisions/Coll9")
+
+[node name="xA" type="Marker3D" parent="Stairs/Stairs0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 0.002, -16.860003)
+
+[node name="xB" type="Marker3D" parent="Stairs/Stairs0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5929985, 0.002, -16.86)
+
+[node name="zA" type="Marker3D" parent="Stairs/Stairs0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.2, 4.102, -22.929003)
+
+[node name="zB" type="Marker3D" parent="Stairs/Stairs0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.593, 4.102, -22.929003)
+
+[node name="Stairs4" type="Node3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_cs_stairsgd")
+start_y_offset = 0.073
+end_y_offset = 0.089
+
+[node name="xA" type="Marker3D" parent="Stairs/Stairs4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.037, 0, -1.9599998)
+
+[node name="xB" type="Marker3D" parent="Stairs/Stairs4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.036999, 0, 1.6)
+
+[node name="zA" type="Marker3D" parent="Stairs/Stairs4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.324, 0.4470001, -1.96)
+
+[node name="zB" type="Marker3D" parent="Stairs/Stairs4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.324, 0.447, 1.6000019)
+
+[node name="Stairs1" type="Node3D" parent="Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_cs_stairsgd")
+start_y_offset = 0.073
+end_y_offset = 0.089
+connected_to = NodePath("../../Collisions/Coll14")
+
+[node name="xA" type="Marker3D" parent="Stairs/Stairs1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.602, 0.002, 17.217)
+
+[node name="xB" type="Marker3D" parent="Stairs/Stairs1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.37, 0.002, 17.217)
+
+[node name="zA" type="Marker3D" parent="Stairs/Stairs1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.602, 4.099, 23.266)
+
+[node name="zB" type="Marker3D" parent="Stairs/Stairs1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.37, 4.099, 23.266)
+
+[node name="ZoneTriggers" type="Node3D" parent="."]
+
+[node name="Trigger0 (0)" type="CSGBox3D" parent="ZoneTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(34, 1, 60)
+script = ExtResource("4_cs_triggergd")
+
+[node name="ShadowTriggers" type="Node3D" parent="."]
+
+[node name="ShadowTrigger4" type="CSGBox3D" parent="ShadowTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.93, 4.28, -22.99)
+size = Vector3(1.12, 2.9, 12.29)
+script = ExtResource("5_cs_shadow_tr")
+
+[node name="ShadowTrigger0" type="CSGBox3D" parent="ShadowTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.21, 0, 0.3)
+size = Vector3(1.92, 9, 35.7)
+script = ExtResource("5_cs_shadow_tr")
+
+[node name="ShadowTrigger5" type="CSGBox3D" parent="ShadowTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.66, 3.7, 23.33)
+size = Vector3(1.12, 7.69, 12.1)
+script = ExtResource("5_cs_shadow_tr")
+
+[node name="ShadowTrigger3" type="CSGBox3D" parent="ShadowTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.14, 1.38, -18.5)
+size = Vector3(2.7529974, 2.9, 2.829585)
+script = ExtResource("5_cs_shadow_tr")
+
+[node name="ShadowTrigger2" type="CSGBox3D" parent="ShadowTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.53, 1.38, -20.29)
+size = Vector3(2.7529974, 2.9, 2.829585)
+script = ExtResource("5_cs_shadow_tr")
+
+[node name="ShadowTrigger1" type="CSGBox3D" parent="ShadowTriggers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.73, 1.38, -22.63)
+size = Vector3(2.7529974, 2.9, 2.829585)
+script = ExtResource("5_cs_shadow_tr")
+
+[node name="BombZones" type="Node3D" parent="."]
+
+[node name="ZoneA" type="CSGBox3D" parent="BombZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.22, 0.5, 0.12)
+size = Vector3(4, 1, 4)
+script = ExtResource("6_cs_bomb_zone")
+
+[node name="Waypoints" type="Node3D" parent="."]
+
+[node name="P37" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.49, 0.08, 10.96)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P20"), NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P26")])
+
+[node name="P19" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.11, 0.08, -15.66)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P18"), NodePath("../../Waypoints/P13")])
+
+[node name="P17" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.08, -9.3)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P22"), NodePath("../../Waypoints/P13")])
+
+[node name="P29" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.33, 4.129, 27.47)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P30"), NodePath("../../Waypoints/P28")])
+
+[node name="P15" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.22, 0.08, -9.2)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P22"), NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P16"), NodePath("../../Waypoints/P14")])
+
+[node name="P31" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.17, 0.08, 16.02)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P32"), NodePath("../../Waypoints/P24")])
+
+[node name="P30" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.75, 4.129, 26.76)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P29")])
+
+[node name="P23" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.08, 18.03)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P24"), NodePath("../../Waypoints/P25"), NodePath("../../Waypoints/P26"), NodePath("../../Waypoints/P33")])
+
+[node name="P2" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.17, 0.08, -17.44)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P3"), NodePath("../../Waypoints/P14"), NodePath("../../Waypoints/P1")])
+
+[node name="P12" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.15, 0.775, -11.53)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P11")])
+
+[node name="P38" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 0.08, 9.95)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P20"), NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P25")])
+
+[node name="P33" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0.08, 19.546)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P34"), NodePath("../../Waypoints/P24"), NodePath("../../Waypoints/P23")])
+
+[node name="P25" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.12, 0.08, 16.45)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P38"), NodePath("../../Waypoints/P26"), NodePath("../../Waypoints/P23"), NodePath("../../Waypoints/P24")])
+
+[node name="P7" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.78, 4.129, -26.97)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P8"), NodePath("../../Waypoints/P6")])
+
+[node name="P26" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0.08, 15.94)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P27"), NodePath("../../Waypoints/P37"), NodePath("../../Waypoints/P25")])
+
+[node name="P1" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0.08, -17.56)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P2"), NodePath("../../Waypoints/P9"), NodePath("../../Waypoints/P13"), NodePath("../../Waypoints/P14"), NodePath("../../Waypoints/P19")])
+
+[node name="P6" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.82, 4.129, -26.05)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P7"), NodePath("../../Waypoints/P5")])
+
+[node name="P18" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.11, 0.08, -9.3)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P20"), NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P19")])
+
+[node name="P8" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.88, 4.129, -26.64)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P7")])
+
+[node name="P10" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.999, 0.775, -19.461)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P11"), NodePath("../../Waypoints/P9")])
+
+[node name="P22" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.33, 0.08, 0.61)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P32"), NodePath("../../Waypoints/P39"), NodePath("../../Waypoints/P15"), NodePath("../../Waypoints/P16")])
+
+[node name="P9" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.765, 0.08, -19.461)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P10"), NodePath("../../Waypoints/P13"), NodePath("../../Waypoints/P1")])
+
+[node name="P3" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.02, 0.08, -15.59)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P4"), NodePath("../../Waypoints/P16"), NodePath("../../Waypoints/P2")])
+
+[node name="P14" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0.08, -14.94)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P15"), NodePath("../../Waypoints/P13"), NodePath("../../Waypoints/P2"), NodePath("../../Waypoints/P1")])
+
+[node name="P28" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.1, 4.129, 23.268)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P29"), NodePath("../../Waypoints/P27")])
+
+[node name="P24" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0.08, 15.85)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P39"), NodePath("../../Waypoints/P23"), NodePath("../../Waypoints/P25"), NodePath("../../Waypoints/P31"), NodePath("../../Waypoints/P33")])
+
+[node name="P21" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8099999, 0.08, 1.02)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P38"), NodePath("../../Waypoints/P39"), NodePath("../../Waypoints/P17"), NodePath("../../Waypoints/P15")])
+
+[node name="P5" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.02, 4.129, -22.92)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P6"), NodePath("../../Waypoints/P4")])
+
+[node name="P34" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.908, 0.775, 19.871)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P35"), NodePath("../../Waypoints/P33")])
+
+[node name="P32" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.17, 0.08, 11.1)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P22"), NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P31")])
+
+[node name="P11" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.84, 0.775, -20.31)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P12"), NodePath("../../Waypoints/P10")])
+
+[node name="P13" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.49, 0.08, -14.94)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P17"), NodePath("../../Waypoints/P19"), NodePath("../../Waypoints/P1"), NodePath("../../Waypoints/P9"), NodePath("../../Waypoints/P14")])
+
+[node name="P35" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.24, 0.775, 20.21)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P36"), NodePath("../../Waypoints/P34")])
+
+[node name="P36" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.93, 0.775, 11.86)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P35")])
+
+[node name="P4" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.02, 0.08, -16.849)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P5"), NodePath("../../Waypoints/P3")])
+
+[node name="P39" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 0.08, 9.92)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P21"), NodePath("../../Waypoints/P22"), NodePath("../../Waypoints/P24")])
+
+[node name="P27" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.7, 0.08, 17.205)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P28"), NodePath("../../Waypoints/P26")])
+
+[node name="P16" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.51, 0.08, -10.89)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P15"), NodePath("../../Waypoints/P3")])
+
+[node name="P20" type="Marker3D" parent="Waypoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0.08, 1.02)
+script = ExtResource("7_cs_pointgd")
+zone = 0
+edges = Array[NodePath]([NodePath("../../Waypoints/P38"), NodePath("../../Waypoints/P37"), NodePath("../../Waypoints/P18"), NodePath("../../Waypoints/P17")])
