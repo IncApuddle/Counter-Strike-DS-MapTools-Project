@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvrveaw2tpk56"]
+
+[ext_resource type="Texture2D" uid="uid://khjmgv74cqwq" path="res://maps/tex_Generic.bmp" id="1_exood"]
+
+[resource]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_exood")
+texture_filter = 0

@@ -25,22 +25,22 @@ bomb_zone_b = NodePath("BombZones/ZoneB")
 
 [node name="Models" type="Node3D" parent="." unique_id=1362482984]
 
-[node name="MirPart6" parent="Models" unique_id=435376694 instance=ExtResource("2_d6ox3")]
+[node name="MirPart0" parent="Models" unique_id=435376694 instance=ExtResource("2_d6ox3")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MirPart7" parent="Models" unique_id=1069229725 instance=ExtResource("3_jqdxg")]
+[node name="MirPart1" parent="Models" unique_id=1069229725 instance=ExtResource("3_jqdxg")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MirPart8" parent="Models" unique_id=2138878539 instance=ExtResource("4_jese3")]
+[node name="MirPart2" parent="Models" unique_id=2138878539 instance=ExtResource("4_jese3")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MirPart9" parent="Models" unique_id=979702065 instance=ExtResource("5_i25ql")]
+[node name="MirPart3" parent="Models" unique_id=979702065 instance=ExtResource("5_i25ql")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MirPart10" parent="Models" unique_id=447820206 instance=ExtResource("6_6tig3")]
+[node name="MirPart4" parent="Models" unique_id=447820206 instance=ExtResource("6_6tig3")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MirPart11" parent="Models" unique_id=1522690904 instance=ExtResource("7_6haw4")]
+[node name="MirPart5" parent="Models" unique_id=1522690904 instance=ExtResource("7_6haw4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="Collisions" type="Node3D" parent="." unique_id=565958397]

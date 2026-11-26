@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4u0ypxyqih0a"]
+
+[ext_resource type="PackedScene" uid="uid://byuma56adguu4" path="res://maps/Snow/fy_snow1.fbx" id="1_bghu6"]
+[ext_resource type="Material" uid="uid://cvrveaw2tpk56" path="res://cs_tools/materials/Geniral_map_material.tres" id="2_h2wi7"]
+
+[node name="fy_snow1" unique_id=892207445 instance=ExtResource("1_bghu6")]
+
+[node name="Fy_SnowU" parent="." index="0" unique_id=712641302]
+material_override = ExtResource("2_h2wi7")

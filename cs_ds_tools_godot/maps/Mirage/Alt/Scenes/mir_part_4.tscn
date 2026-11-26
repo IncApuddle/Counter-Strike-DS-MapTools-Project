@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3dftfemvff8x"]
 
 [ext_resource type="PackedScene" uid="uid://cjumr1phtiif5" path="res://maps/Mirage/Alt/MirPart4.fbx" id="1_d6hwc"]
-[ext_resource type="Material" uid="uid://fvg15uk1yaqo" path="res://cs_tools/materials/standard_map_material.tres" id="2_7svin"]
+[ext_resource type="Material" uid="uid://fvg15uk1yaqo" path="res://cs_tools/materials/Dust2_map_material.tres" id="2_7svin"]
 
 [node name="MirPart4" unique_id=447820206 instance=ExtResource("1_d6hwc")]
 

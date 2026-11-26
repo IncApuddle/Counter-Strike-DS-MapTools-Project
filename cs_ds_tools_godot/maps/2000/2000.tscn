@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://d25x81mbct23c"]
 
 [ext_resource type="PackedScene" uid="uid://5wrljfk0awg6" path="res://maps/2000/Light2000.fbx" id="1_85avr"]
-[ext_resource type="Material" uid="uid://fvg15uk1yaqo" path="res://cs_tools/materials/standard_map_material.tres" id="2_0edfo"]
+[ext_resource type="Material" uid="uid://fvg15uk1yaqo" path="res://cs_tools/materials/Dust2_map_material.tres" id="2_0edfo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2i7r"]
 resource_name = "MaterialShad"

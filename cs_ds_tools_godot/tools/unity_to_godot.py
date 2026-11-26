@@ -528,11 +528,12 @@ def main():
     for name in sorted(os.listdir(scenes)):
         if name.endswith(".unity"):
             convert(os.path.join(scenes, name), assets, godot_root, fbx_by_guid)
-    # Atlas texture of the maps
-    atlas = os.path.join(assets, "Maps", "Atlas.bmp")
-    if os.path.exists(atlas):
-        os.makedirs(os.path.join(godot_root, "maps"), exist_ok=True)
-        shutil.copy2(atlas, os.path.join(godot_root, "maps", "Atlas.bmp"))
+    # Textures of the maps (Atlas.bmp, tex_Generic.bmp...)
+    maps_folder = os.path.join(assets, "Maps")
+    os.makedirs(os.path.join(godot_root, "maps"), exist_ok=True)
+    for name in os.listdir(maps_folder):
+        if name.lower().endswith((".bmp", ".png")):
+            shutil.copy2(os.path.join(maps_folder, name), os.path.join(godot_root, "maps", name))
 
 
 if __name__ == "__main__":
