@@ -1,8 +1,9 @@
 @tool
 class_name CSMap
 extends Node3D
-## Root node of a map. Exports the code of the game (collisions, stairs, zone
-## triggers, shadow triggers, bomb sites, waypoints and path matrices).
+## Root node of a map. Exports the code of the game (collisions, stairs,
+## ladders, zone triggers, shadow triggers, bomb sites, hostages, rescue zone,
+## waypoints and path matrices).
 ##
 ## Coordinates: the positions of the children in the space of this node are
 ## the coordinates of the game (DS). Hidden nodes are not exported (like the
@@ -30,6 +31,8 @@ extends Node3D
 @export_group("Exported code")
 @export_multiline var collisions_code: String = ""
 @export_multiline var stairs_code: String = ""
+@export_multiline var ladders_code: String = ""
+@export_multiline var hostages_code: String = ""
 @export_multiline var triggers_code: String = ""
 @export_multiline var shadows_triggers_code: String = ""
 @export_multiline var zones_code: String = ""
@@ -111,6 +114,9 @@ func export_code() -> void:
 
 	var all_collisions := _sorted(func(n): return n is CSCollision)
 	var all_stairs := _sorted(func(n): return n is CSStairs)
+	var all_ladders := _sorted(func(n): return n is CSLadder)
+	var all_hostages := _sorted(func(n): return n is CSHostage)
+	var all_rescue_zones := _sorted(func(n): return n is CSRescueZone)
 	var all_triggers := _sorted(func(n): return n is CSTrigger)
 	var all_shadows := _sorted(func(n): return n is CSShadowTrigger)
 	var all_points := _sorted(func(n): return n is CSPoint)
@@ -163,6 +169,46 @@ func export_code() -> void:
 		stairs_code = "allMaps[mapToLoad].StairsCount = %d;\n" % stairs_index
 		stairs_code += "allMaps[mapToLoad].AllStairs = malloc(allMaps[mapToLoad].StairsCount * sizeof(Stairs));\n"
 		stairs_code += "\n".join(lines)
+
+	# Ladders (y like the collisions: 1 lower in the game)
+	lines = []
+	for i in all_ladders.size():
+		var ladder: CSLadder = all_ladders[i]
+		var center := _position(ladder)
+		var half: Vector3 = ladder.size / 2.0
+		lines.append("CreateLadder(mapToLoad, %s, %s, %s, %s, %s, %s, %d, %s, %d);" % [
+			_f(center.x - half.x), _f(center.x + half.x), _f(center.z - half.z), _f(center.z + half.z),
+			_f(center.y - half.y - 1.0), _f(center.y + half.y - 1.0), ladder.wall_side,
+			"true" if ladder.draw_ladder else "false", i])
+	ladders_code = ""
+	if not all_ladders.is_empty():
+		ladders_code = "allMaps[mapToLoad].LaddersCount = %d;\n" % all_ladders.size()
+		ladders_code += "allMaps[mapToLoad].AllLadders = malloc(allMaps[mapToLoad].LaddersCount * sizeof(Ladder));\n"
+		ladders_code += "\n".join(lines)
+
+	# Hostages (y: on the floor like the waypoints, the game puts them 0.1
+	# lower like the bots) and rescue zone (y: center of the carrier, 0.9
+	# above the floor of the game, which is 1 lower than in Godot)
+	lines = []
+	if all_hostages.size() > 2:
+		errors.append("%d hostages: only 2 are used by the game (HOSTAGE_MAX)" % all_hostages.size())
+	for i in mini(all_hostages.size(), 2):
+		var hostage: CSHostage = all_hostages[i]
+		var place := _position(hostage)
+		lines.append("HostageSetSpawn(%d, %s, %s, %s, %d);" % [i, _f(place.x), _f(place.y - 0.1), _f(place.z), hostage.facing])
+	if all_rescue_zones.size() > 1:
+		errors.append("%d rescue zones: only the first one is used" % all_rescue_zones.size())
+	if not all_rescue_zones.is_empty():
+		var zone: CSRescueZone = all_rescue_zones[0]
+		var zone_center := _position(zone)
+		var zone_half: Vector3 = zone.size / 2.0
+		lines.append("HostageSetRescueZone(%s, %s, %s, %s, %s, %s);" % [
+			_f(zone_center.x - zone_half.x), _f(zone_center.x + zone_half.x),
+			_f(zone_center.y - zone_half.y - 0.6), _f(zone_center.y + zone_half.y - 0.1),
+			_f(zone_center.z - zone_half.z), _f(zone_center.z + zone_half.z)])
+	elif not all_hostages.is_empty():
+		errors.append("Hostages without rescue zone (CSRescueZone)")
+	hostages_code = "\n".join(lines)
 
 	# Collisions
 	lines = []
@@ -343,6 +389,8 @@ func _save(errors: Array[String]) -> void:
 	var sections := [
 		["LoadAllCollisions()", collisions_code],
 		["LoadAllStairs()", stairs_code],
+		["LoadAllLadders()", ladders_code],
+		["LoadAllHostages()", hostages_code],
 		["CalculateAllTriggerColBoxs(): zone triggers", triggers_code],
 		["CalculateAllTriggerColBoxs(): shadow triggers", shadows_triggers_code],
 		["Bomb sites", zones_code],
