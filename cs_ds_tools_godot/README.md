@@ -21,6 +21,9 @@
 | **CSMap** (корень карты) | экспорт, бомб-зоны A/B, тест пути | — |
 | **CSCollision** (коробка) | стена/пол; `zone_collision` — часть меша карты | `CreateWall()` |
 | **CSStairs** + 4 Marker3D `xA`, `xB`, `zA`, `zB` | ступени/уклон | `CreateStairs()` |
+| **CSLadder** (коробка) | вертикальная лестница | `CreateLadder()` |
+| **CSHostage** (Marker3D) | место заложника в начале раунда | `HostageSetSpawn()` |
+| **CSRescueZone** (коробка) | зона спасения заложников | `HostageSetRescueZone()` |
 | **CSTrigger** (коробка) | зона отсечения (occlusion culling) | `CalculateTriggerColBox()` |
 | **CSShadowTrigger** (коробка) | зона тени | `CalculateShadowColBox()` |
 | **CSBombZone** (коробка) | бомб-зона; `connected_point` — точка в ней | `SetBombZone()` |
@@ -37,6 +40,8 @@
 - **Коллизию:** добавьте CSGBox3D в группу `Collisions`, перетащите на него скрипт `cs_tools/cs_collision.gd` (или Add Child Node → CSCollision) и задайте `zone_collision`.
 - **Ступени:** добавьте узел CSStairs и нажмите в инспекторе **Create the corners**. Поставьте `xA` и `xB` внизу, `zA` и `zB` вверху; `xA` напротив `zA`, `xB` напротив `zB`. Если верхняя коллизия мешает подниматься, укажите её в `connected_to`: экспорт уменьшит её на 0.33 со стороны ступеней.
 - **Точку пути:** добавьте CSPoint в `Waypoints`, в `edges` выберите связанные точки (кнопка Assign). Связи односторонние, как в Unity: для пути в обе стороны укажите точку и во второй.
+- **Лестницу:** добавьте CSLadder. Коробка — это место перед лестницей, где игрок лезет: одна сторона касается стены (её выберите в `wall_side`), низ коробки — пол внизу, верх — пол площадки, куда ведёт лестница. Глубина около 0.6. `draw_ladder` — игра сама нарисует лестницу на стене; выключите, если лестница уже есть в модели карты. Код попадает в `LoadAllLadders()` в `collisions.c`.
+- **Заложников (карты cs_):** добавьте до двух CSHostage и одну CSRescueZone. CSHostage ставьте на пол, как точку ботов (CSPoint), там, куда могут дойти боты; `facing` — куда смотрит заложник (512 = полный оборот). Низ CSRescueZone — на полу или чуть ниже, высота не меньше 2, и внутри зоны должна быть точка ботов: боты-КТ несут заложника к ближайшей к центру зоны точке. Код попадает в `LoadAllHostages()` в `collisions.c`, а сама карта в игре должна быть типа `MAP_TYPE_HOSTAGE` (`SetMapTypes()` в `map.c`). Пример — `scenes/maps/DustII_Hostage.tscn`: это копия Dust II, для неё в игре нужна только секция `LoadAllHostages()`, остальное берётся у Dust II.
 - **Бомб-зону:** добавьте CSBombZone, укажите в ней `connected_point`, а в корне CSMap — `bomb_zone_a` / `bomb_zone_b`. Ближние к зоне точки — это точки с `zone` = 0 (A) или 1 (B).
 
 ## Экспорт
